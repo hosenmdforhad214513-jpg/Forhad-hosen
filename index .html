@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORHAD • Multi-User Biodata, Tasks & Games Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+:root{
+ --text:#102235;
+ --muted:#385068;
+ --primary:#3b82f6;
+ --green:#10b981;
+ --glass:rgba(255, 255, 255, 0.32);
+ --glass-strong:rgba(255, 255, 255, 0.50);
+ --glass-input:rgba(255, 255, 255, 0.40);
+ --border:rgba(255, 255, 255, 0.62);
+ --shadow:0 20px 50px rgba(13, 38, 59, 0.18);
+ --scenic-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23cfe2e8'/%3E%3Cstop offset='55%25' stop-color='%23e8f1f2'/%3E%3Cstop offset='100%25' stop-color='%23b8d3da'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='500' cy='380' r='160' fill='url(%23sun)'/%3E%3Cpolygon points='0,560 260,260 540,560' fill='%239abdc9' opacity='0.7'/%3E%3Cpolygon points='360,560 720,230 1080,560' fill='%2388b0be' opacity='0.65'/%3E%3Cpolygon points='820,560 1160,210 1440,510 1440,560' fill='%237aa4b4' opacity='0.8'/%3E%3Cpolygon points='0,620 190,340 430,620' fill='%236c98a8'/%3E%3Cpolygon points='620,620 960,310 1320,620' fill='%235d899a'/%3E%3Cpath d='M0 710 Q380 660 760 760 T1440 780 L1440 900 L0 900 Z' fill='%23335364'/%3E%3Cpath d='M820 900 Q980 790 1440 770 L1440 900 Z' fill='%23233d4b'/%3E%3C/svg%3E");
+}
+body.dark{
+ --text:#f2f7ff;
+ --muted:#cbd8eb;
+ --glass:rgba(15, 28, 46, 0.50);
+ --glass-strong:rgba(18, 34, 56, 0.70);
+ --glass-input:rgba(255, 255, 255, 0.14);
+ --border:rgba(255, 255, 255, 0.24);
+ --shadow:0 25px 60px rgba(0, 0, 0, 0.45);
+ --scenic-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='nsky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b192c'/%3E%3Cstop offset='55%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%232c5364'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23nsky)'/%3E%3Ccircle cx='480' cy='320' r='90' fill='%23e0f2fe' opacity='0.22'/%3E%3Cpolygon points='0,560 260,260 540,560' fill='%231b3654'/%3E%3Cpolygon points='360,560 720,230 1080,560' fill='%23162d47'/%3E%3Cpolygon points='820,560 1160,210 1440,510 1440,560' fill='%2312263d'/%3E%3Cpath d='M0 710 Q380 660 760 760 T1440 780 L1440 900 L0 900 Z' fill='%23091522'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Inter,'Hind Siliguri',sans-serif;
+ background-image:var(--scenic-bg);background-size:cover;background-position:center;background-attachment:fixed;
+ color:var(--text);min-height:100vh;transition:color .3s ease;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.owner-chip{
+ display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border-radius:999px;
+ background:var(--glass-input);border:1px solid var(--border);font-size:12px;font-weight:700;
+}
+.owner-chip img,.avatar-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.owner-mini-pic{width:28px;height:28px;border-radius:50%;overflow:hidden;flex-shrink:0}
+
+#auth{min-height:100vh;display:grid;place-items:center;padding:22px}
+.auth-card{
+ width:100%;max-width:430px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border:1px solid var(--border);border-radius:26px;padding:30px;box-shadow:var(--shadow);animation:appear .45s ease;
+}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.logo{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800;letter-spacing:1px}
+.logo-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#10b981);color:white}
+.auth-card h2{margin-top:18px;font-size:24px;font-weight:800}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 18px}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--glass-input);color:var(--text);outline:none}
+.btn{border:0;border-radius:12px;padding:10px 15px;font-weight:700;transition:.2s;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(95deg,#3b82f6,#10b981);color:white}
+.secondary{background:var(--glass-input);color:var(--text);border:1px solid var(--border)}
+.full{width:100%;margin-top:10px}
+.google{background:rgba(255,255,255,0.88);color:#17243a}
+.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
+.switch span{color:#2563eb;cursor:pointer;font-weight:700}
+body.dark .switch span{color:#60a5fa}
+
+#app{display:none;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--glass);backdrop-filter:blur(16px);border-right:1px solid var(--border);padding:20px 14px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column;overflow-y:auto}
+.sidebar .logo{padding:0 6px 16px}
+.nav-label{font-size:10px;color:var(--muted);letter-spacing:2px;padding:10px 12px 4px;font-weight:700}
+.nav button{width:100%;border:1px solid transparent;background:transparent;color:var(--text);padding:9px 13px;text-align:left;border-radius:12px;margin:2px 0;font-weight:600;display:flex;gap:11px;align-items:center}
+.nav button.active,.nav button:hover{background:var(--glass-strong);border-color:var(--border);color:#2563eb}
+body.dark .nav button.active,body.dark .nav button:hover{color:#60a5fa}
+.sidebar-bottom{margin-top:auto;padding-top:10px}
+.user-mini{border-top:1px solid var(--border);padding:13px 4px 0;display:flex;gap:10px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#10b981);color:white;font-weight:800;flex-shrink:0}
+.big-avatar{width:76px;height:76px;font-size:26px}
+.main{margin-left:250px;width:calc(100% - 250px);padding:24px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap}
+.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.clock-pill{padding:9px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--border);font-size:12px;font-weight:700}
+.icon-btn{width:40px;height:40px;border:1px solid var(--border);background:var(--glass);color:var(--text);border-radius:12px;font-size:16px}
+.icon-btn.active-sound{border-color:#10b981;background:rgba(16,185,129,0.25)}
+.content{max-width:1080px;margin:auto}
+
+.welcome{
+ padding:24px;border-radius:22px;
+ background:linear-gradient(115deg,rgba(37,99,235,0.86),rgba(16,185,129,0.86));
+ color:white;margin-bottom:18px;box-shadow:var(--shadow);
+ display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.welcome-owner{display:flex;align-items:center;gap:15px}
+.welcome-pic{width:72px;height:72px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,0.8);flex-shrink:0}
+.welcome h2{font-size:25px;margin:4px 0}
+.welcome-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.welcome .btn.white{background:#fff;color:#1d4ed8}
+.welcome .btn.glass-w{background:rgba(255,255,255,0.22);color:#fff;border:1px solid rgba(255,255,255,0.4)}
+
+.biodata-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.bio-item{padding:12px 14px;border-radius:14px;background:var(--glass-input);border:1px solid var(--border)}
+.bio-item span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.bio-item strong{display:block;margin-top:4px;font-size:14px;line-height:1.5}
+.bio-full{grid-column:1 / -1}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat,.card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:18px;padding:19px;margin-bottom:16px}
+.stat h3{font-size:24px;margin:8px 0 4px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.muted{color:var(--muted);font-size:12px}
+.badge{font-size:10px;background:rgba(16,185,129,0.22);color:#047857;padding:4px 9px;border-radius:20px;font-weight:700}
+body.dark .badge{color:#34d399}
+
+.timer-box{text-align:center;padding:8px 0}
+.timer-digits{font-size:44px;font-weight:800;letter-spacing:2px;margin:8px 0}
+.quote-box{padding:16px;border-radius:14px;background:var(--glass-input);border:1px solid var(--border)}
+.quote-box p{font-size:14px;font-weight:600;line-height:1.6}
+
+.task-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--glass-input);border:1px solid var(--border);margin-bottom:8px}
+.task-left{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1}
+.task-done{text-decoration:line-through;opacity:.65}
+
+.calc-box{max-width:300px;margin:auto}
+.calc-screen{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--glass-input);color:var(--text);font-size:20px;font-weight:800;text-align:right;margin-bottom:10px}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-keys button{padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--glass-strong);color:var(--text);font-weight:700}
+
+.note-form{display:flex;gap:10px;margin-bottom:16px}
+.note-form input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--glass-input);color:var(--text);outline:none}
+.note-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--glass-input);border:1px solid var(--border);margin-bottom:10px}
+.del-btn{background:rgba(239,68,68,0.2);color:#dc2626;border:1px solid rgba(239,68,68,0.35);padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700}
+body.dark .del-btn{color:#f87171}
+
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:440px;margin:12px auto}
+.m-card{aspect-ratio:1/1;border-radius:14px;border:1px solid var(--border);background:var(--glass-strong);display:grid;place-items:center;font-size:30px;cursor:pointer;user-select:none}
+.m-card.closed{background:linear-gradient(135deg,rgba(59,130,246,0.35),rgba(16,185,129,0.35));color:transparent}
+.m-card.closed::after{content:"?";color:var(--text);font-size:22px;font-weight:800;opacity:.7}
+.m-card.matched{background:rgba(16,185,129,0.28);border-color:#10b981}
+
+canvas.game-canvas{background:rgba(11,25,44,0.82);border:2px solid var(--border);border-radius:16px;display:block;margin:14px auto;max-width:100%;touch-action:none}
+.ttt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:290px;margin:14px auto}
+.ttt-cell{aspect-ratio:1/1;border-radius:14px;border:1px solid var(--border);background:var(--glass-strong);color:var(--text);font-size:32px;font-weight:800;display:grid;place-items:center}
+.leader-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:var(--glass-input);border:1px solid var(--border);margin-bottom:9px}
+
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--border);gap:12px}
+.toggle{width:45px;height:25px;border-radius:30px;background:var(--primary);position:relative;border:0}
+.toggle:after{content:"";width:19px;height:19px;background:white;border-radius:50%;position:absolute;right:3px;top:3px}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 10px 34px;font-weight:600}
+footer span{color:#2563eb;cursor:pointer;text-decoration:underline;margin:0 6px}
+body.dark footer span{color:#60a5fa}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);display:none;place-items:center;z-index:40;padding:20px}
+.modal-backdrop.open{display:grid}
+.modal-card{width:100%;max-width:480px;background:var(--glass-strong);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:22px;padding:24px;color:var(--text);box-shadow:var(--shadow)}
+.modal-card p{font-size:13px;line-height:1.7;margin:12px 0 18px}
+
+#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:rgba(15,32,52,0.92);color:white;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50;font-size:13px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid2,.biodata-grid{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+ .sidebar{width:72px;padding:20px 8px}
+ .sidebar .brand,.nav-label,.nav button span:last-child,.user-mini div{display:none}
+ .main{margin-left:72px;width:calc(100% - 72px);padding:20px 15px}
+ .clock-pill{display:none}
+}
+</style>
+</head>
+<body>
+
+<section id="auth">
+ <div class="auth-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <div class="logo"><div class="logo-icon">F</div><span>FORHAD</span></div>
+   <div class="owner-chip" id="authOwnerChip"></div>
+  </div>
+  <h2 id="authTitle">Welcome back</h2>
+  <p class="sub" id="authSub">নিজের Email দিয়ে ঢুকলে তোমার আলাদা নোট, টাস্ক ও স্কোর সেভ থাকবে</p>
+  <div id="regField" class="hidden field">
+   <label>তোমার নাম</label>
+   <input id="regName" placeholder="নাম লিখো">
+  </div>
+  <div class="field">
+   <label>Email</label>
+   <input id="email" type="email" value="hosenmdforhad214513@gmail.com">
+  </div>
+  <div class="field">
+   <label>Password</label>
+   <input id="password" type="password" value="123456">
+  </div>
+  <button class="btn primary full" id="authBtn" onclick="handleEmailAuth()">Log in</button>
+  <button class="btn google full" onclick="handleGoogleAuth()">🌐 Continue with Google</button>
+  <div class="switch" id="authSwitch">নতুন অ্যাকাউন্ট? <span onclick="toggleAuthMode()">Sign up করো</span></div>
+ </div>
+</section>
+
+<section id="app">
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="logo"><div class="logo-icon">F</div><span class="brand">FORHAD</span></div>
+   <div class="nav-label">MAIN MENU</div>
+   <nav class="nav">
+    <button class="active" data-page="home" onclick="go('home')"><span>⌂</span><span>Dashboard</span></button>
+    <button data-page="profile" onclick="go('profile')"><span>🪪</span><span>My Biodata</span></button>
+    <button data-page="tasks" onclick="go('tasks')"><span>✅</span><span>Daily Tasks</span></button>
+    <button data-page="notes" onclick="go('notes')"><span>📝</span><span>Notes</span></button>
+    <button data-page="messages" onclick="go('messages')"><span>✉</span><span>Messages</span></button>
+    <button data-page="notifications" onclick="go('notifications')"><span>🔔</span><span>Notifications</span></button>
+   </nav>
+   <div class="nav-label">GAMES & TOOLS</div>
+   <nav class="nav">
+    <button data-page="brick" onclick="go('brick')"><span>🧱</span><span>Brick Breaker</span></button>
+    <button data-page="snake" onclick="go('snake')"><span>🐍</span><span>Snake Game</span></button>
+    <button data-page="memory" onclick="go('memory')"><span>🎮</span><span>Memory Game</span></button>
+    <button data-page="tictactoe" onclick="go('tictactoe')"><span>❌</span><span>Tic-Tac-Toe</span></button>
+    <button data-page="tools" onclick="go('tools')"><span>🧮</span><span>Calculator & Backup</span></button>
+    <button data-page="leaderboard" onclick="go('leaderboard')"><span>🏆</span><span>Leaderboard</span></button>
+    <button data-page="settings" onclick="go('settings')"><span>⚙</span><span>Settings</span></button>
+    <button data-page="contact" onclick="go('contact')"><span>☏</span><span>Contact</span></button>
+    <button data-page="admin" onclick="go('admin')"><span>▣</span><span>Admin Panel</span></button>
+   </nav>
+   <div class="sidebar-bottom">
+    <nav class="nav"><button onclick="handleLogout()"><span>↪</span><span>Logout</span></button></nav>
+    <div class="user-mini">
+     <div class="avatar" id="sideAvatar"></div>
+     <div><strong id="sideName">Forhad Hosen</strong><small class="muted" id="sideEmail"></small></div>
+    </div>
+   </div>
+  </aside>
+
+  <main class="main">
+   <header class="topbar">
+    <div><h1 id="pageTitle">Dashboard</h1><p class="muted" id="pageSub">FORHAD Personal Biodata, Tasks & Game Hub</p></div>
+    <div class="top-actions">
+     <div class="clock-pill" id="liveClock">12:00 PM</div>
+     <div class="owner-chip" id="topOwnerChip"></div>
+     <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="Ambient Sound">🎵</button>
+     <button class="icon-btn" onclick="toggleTheme()" title="Theme">☼</button>
+    </div>
+   </header>
+   <div class="content" id="content"></div>
+   <footer>
+    © 2026 <strong id="footerOwner">Forhad Hosen</strong> •
+    <span onclick="openLegal('privacy')">Privacy Policy</span> •
+    <span onclick="openLegal('terms')">Terms of Use</span>
+   </footer>
+  </main>
+ </div>
+</section>
+
+<div class="modal-backdrop" id="legalModal" onclick="if(event.target===this)closeLegal()">
+ <div class="modal-card">
+  <h3 id="legalTitle">Privacy Policy</h3>
+  <p id="legalBody"></p>
+  <button class="btn primary full" onclick="closeLegal()">Close</button>
+ </div>
+</div>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
+  signOut, updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, collection, addDoc,
+  query, where, getDocs, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const isFirebaseConfigured = !firebaseConfig.apiKey.includes("YOUR_API_KEY");
+let auth = null, db = null, googleProvider = null;
+
+if (isFirebaseConfigured) {
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    googleProvider = new GoogleAuthProvider();
+  } catch (e) { console.warn(e); }
+}
+
+const DEFAULT_OWNER = {
+  name: "Forhad Hosen",
+  studentClass: "Honours / Student",
+  homeAddress: "বাংলাদেশ",
+  bio: "আমি ফরহাদ হোসেন। নতুন কিছু শিখতে, কোডিং করতে এবং গেম খেলতে ভালোবাসি।",
+  photo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='60' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='46' r='22' fill='%23ffffff' opacity='0.92'/%3E%3Cpath d='M22 102 Q60 72 98 102' fill='%23ffffff' opacity='0.92'/%3E%3C/svg%3E"
+};
+
+const readLocal = (k, fb) => {
+  try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : fb; }
+  catch { return fb; }
+};
+const saveLocal = (k, v) => {
+  try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch { toast("স্টোরেজ সীমা পূর্ণ হয়েছে!"); return false; }
+};
+
+let currentUser = isFirebaseConfigured ? null : readLocal("forhad_local_session", null);
+
+function getUserKey(){
+  const raw = (currentUser?.email || currentUser?.uid || "guest").toLowerCase().trim();
+  return raw.replace(/[^a-z0-9]/g, "_");
+}
+
+function loadActiveProfile(){
+  const uk = getUserKey();
+  const savedForUser = readLocal(`forhad_profile_${uk}`, null);
+  if (savedForUser) return { ...DEFAULT_OWNER, ...savedForUser };
+  const globalOwner = readLocal("forhad_owner_profile", null);
+  if (uk === "hosenmdforhad214513_gmail_com" && globalOwner) return { ...DEFAULT_OWNER, ...globalOwner };
+  return {
+    ...DEFAULT_OWNER,
+    name: currentUser?.displayName || (currentUser?.email ? currentUser.email.split("@")[0] : DEFAULT_OWNER.name)
+  };
+}
+
+let ownerProfile = loadActiveProfile();
+let isSignUp = false;
+let currentPage = "home";
+let snakeTimer = null;
+let brickAnim = null;
+let activeGameCleanup = null;
+
+let focusSeconds = 25 * 60, focusInterval = null, focusRunning = false;
+const QUOTES = [
+  "ছোট ছোট প্রতিদিনের চেষ্টাই বড় সাফল্য তৈরি করে।",
+  "নিজের ওপর বিশ্বাস রাখো, আজকের দিনটি তোমার।",
+  "শেখার কোনো শেষ নেই—প্রতিদিন নতুন কিছু তৈরি করো।",
+  "শান্ত মন আর পরিষ্কার লক্ষ্যই সেরা কাজের চাবিকাঠি।"
+];
+let quoteIdx = 0;
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function stopAllGameLoops(){
+  clearInterval(snakeTimer);
+  snakeTimer = null;
+  if (brickAnim) { cancelAnimationFrame(brickAnim); brickAnim = null; }
+  if (typeof activeGameCleanup === "function") {
+    try { activeGameCleanup(); } catch {}
+    activeGameCleanup = null;
+  }
+}
+
+function toast(msg){
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.tTimer);
+  window.tTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function updateClockNow(){
+  if ($("liveClock")) $("liveClock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+updateClockNow();
+setInterval(updateClockNow, 1000);
+
+function renderOwnerIdentity(){
+  const badge = `<span class="owner-mini-pic"><img src="${esc(ownerProfile.photo)}" alt=""></span><span>${esc(ownerProfile.name)}</span>`;
+  if ($("authOwnerChip")) $("authOwnerChip").innerHTML = badge;
+  if ($("topOwnerChip")) $("topOwnerChip").innerHTML = badge;
+  if ($("footerOwner")) $("footerOwner").textContent = ownerProfile.name;
+  if ($("sideAvatar")) $("sideAvatar").innerHTML = `<img class="avatar-img" src="${esc(ownerProfile.photo)}" alt="">`;
+  if ($("sideName")) $("sideName").textContent = ownerProfile.name;
+}
+renderOwnerIdentity();
+
+window.toggleTheme = () => {
+  const dark = document.body.classList.toggle("dark");
+  saveLocal("forhad_theme", dark ? "dark" : "light");
+};
+document.body.classList.toggle("dark", readLocal("forhad_theme", "light") === "dark");
+
+let audioCtx = null, noiseNode = null, soundOn = false;
+window.toggleSound = () => {
+  try {
+    if (!soundOn) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < data.length; i++) {
+        data[i] = ((last + 0.02 * (Math.random() * 2 - 1)) / 1.02) * 0.22;
+        last = data[i] / 0.22;
+      }
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = buf; noiseNode.loop = true; noiseNode.connect(audioCtx.destination); noiseNode.start(0);
+      soundOn = true; $("soundBtn")?.classList.add("active-sound"); toast("🎵 Calm Nature Sound On");
+    } else {
+      noiseNode?.stop(); audioCtx?.close(); soundOn = false; $("soundBtn")?.classList.remove("active-sound"); toast("🔇 Sound Off");
+    }
+  } catch { toast("অডিও চালু করা যায়নি"); }
+};
+
+window.openLegal = (type) => {
+  $("legalTitle").textContent = type === "privacy" ? "Privacy Policy" : "Terms of Use";
+  $("legalBody").textContent = type === "privacy"
+    ? `${ownerProfile.name} পরিচালিত এই ওয়েবসাইটে তোমার বায়োডাটা, টাস্ক, নোট, মেসেজ ও গেম স্কোর নিরাপদে সংরক্ষিত থাকে।`
+    : `${ownerProfile.name} এর এই প্ল্যাটফর্মে সব ফিচার ব্যক্তিগত ও শিক্ষামূলক ব্যবহারের জন্য উন্মুক্ত।`;
+  $("legalModal").classList.add("open");
+};
+window.closeLegal = () => $("legalModal").classList.remove("open");
+
+window.toggleAuthMode = () => {
+  isSignUp = !isSignUp;
+  $("regField").classList.toggle("hidden", !isSignUp);
+  $("authTitle").textContent = isSignUp ? "Create Account ✨" : "Welcome back";
+  $("authBtn").textContent = isSignUp ? "Sign up" : "Log in";
+  $("authSwitch").innerHTML = isSignUp
+    ? 'আগে অ্যাকাউন্ট আছে? <span onclick="toggleAuthMode()">Log in করো</span>'
+    : 'নতুন অ্যাকাউন্ট? <span onclick="toggleAuthMode()">Sign up করো</span>';
+};
+
+function getUserSnapshot(){
+  const uk = getUserKey();
+  return {
+    tasks: readLocal(`forhad_tasks_${uk}`, [
+      { id: "t1", title: "আজকের পড়াশোনা শেষ করা", done: false },
+      { id: "t2", title: "নতুন একটি গেম বা কোড ট্রাই করা", done: true }
+    ]),
+    notes: readLocal(`forhad_notes_${uk}`, [{ id: "1", text: `${ownerProfile.name} এর পার্সোনাল নোট চালু আছে!` }]),
+    messages: readLocal(`forhad_messages_${uk}`, []),
+    notices: readLocal("forhad_notices", [{ title: "Multi-User Save Active", body: "প্রতিটি ইমেইল/অ্যাকাউন্টের জন্য আলাদা নোট, টাস্ক ও স্কোর সেভ থাকবে।", read: false }]),
+    highScore: readLocal(`forhad_snake_best_${uk}`, 0),
+    brickBest: readLocal(`forhad_brick_best_${uk}`, 0)
+  };
+}
+
+function openAppSession(userObj){
+  currentUser = userObj;
+  ownerProfile = loadActiveProfile();
+  $("auth").style.display = "none";
+  $("app").style.display = "block";
+  if ($("sideEmail")) $("sideEmail").textContent = userObj.email || "";
+  renderOwnerIdentity();
+  go("home");
+}
+
+window.handleEmailAuth = async () => {
+  const email = $("email").value.trim().toLowerCase();
+  const password = $("password").value;
+  const name = $("regName").value.trim();
+  if (!email || !password) return toast("Email ও Password লিখো");
+
+  if (!isFirebaseConfigured) {
+    const sess = { uid: "local_" + email.replace(/[^a-z0-9]/g, "_"), email, displayName: name || email.split("@")[0] };
+    saveLocal("forhad_local_session", sess);
+    const uk = email.replace(/[^a-z0-9]/g, "_");
+    const existing = readLocal(`forhad_profile_${uk}`, null);
+    if (name || !existing) {
+      saveLocal(`forhad_profile_${uk}`, { ...DEFAULT_OWNER, ...(existing || {}), name: name || existing?.name || sess.displayName });
+    }
+    openAppSession(sess);
+    return toast(`${email} অ্যাকাউন্টে ঢুকেছ—তোমার ডেটা আলাদাভাবে সেভ হবে!`);
+  }
+
+  try {
+    if (isSignUp) {
+      if (!name) return toast("তোমার নাম লিখো");
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(cred.user, { displayName: name });
+      await setDoc(doc(db, "users", cred.user.uid), { ...DEFAULT_OWNER, name, email, highScore: 0 });
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+    }
+    toast("লগইন সফল হয়েছে!");
+  } catch (err) { toast(err.message); }
+};
+
+window.handleGoogleAuth = async () => {
+  if (!isFirebaseConfigured) {
+    const email = $("email").value.trim().toLowerCase() || "guest@forhad.app";
+    const sess = { uid: "local_" + email.replace(/[^a-z0-9]/g, "_"), email, displayName: ownerProfile.name };
+    saveLocal("forhad_local_session", sess);
+    openAppSession(sess);
+    return toast("Login সফল! তোমার আলাদা প্রোফাইল ও ডেটা সেভ হবে।");
+  }
+  try {
+    const res = await signInWithPopup(auth, googleProvider);
+    await setDoc(doc(db, "users", res.user.uid), {
+      name: res.user.displayName || ownerProfile.name,
+      email: res.user.email,
+      photo: res.user.photoURL || ownerProfile.photo
+    }, { merge: true });
+    toast("Google Login সফল!");
+  } catch (err) { toast(err.message); }
+};
+
+window.handleLogout = async () => {
+  stopAllGameLoops();
+  if (!isFirebaseConfigured) {
+    localStorage.removeItem("forhad_local_session");
+    currentUser = null;
+    ownerProfile = loadActiveProfile();
+    renderOwnerIdentity();
+    $("app").style.display = "none"; $("auth").style.display = "grid";
+    return toast("Logout হয়েছে");
+  }
+  try { await signOut(auth); } catch (e) { toast(e.message); }
+};
+
+if (isFirebaseConfigured && auth) {
+  onAuthStateChanged(auth, async (u) => {
+    if (u) {
+      openAppSession(u);
+      try {
+        const snap = await getDoc(doc(db, "users", u.uid));
+        if (snap.exists()) {
+          const d = snap.data();
+          ownerProfile = { ...ownerProfile, ...d, name: d.name || u.displayName || ownerProfile.name };
+          saveLocal(`forhad_profile_${getUserKey()}`, ownerProfile);
+          renderOwnerIdentity();
+          if (currentPage === "home") go("home");
+        }
+      } catch {}
+    } else {
+      currentUser = null;
+      $("app").style.display = "none"; $("auth").style.display = "grid";
+    }
+  });
+} else if (currentUser) {
+  openAppSession(currentUser);
+}
+
+function fmtFocus(s){ return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
+window.toggleFocus = () => {
+  if (focusRunning) { clearInterval(focusInterval); focusRunning = false; if ($("focusBtn")) $("focusBtn").textContent = "▶ Start"; }
+  else {
+    focusRunning = true; if ($("focusBtn")) $("focusBtn").textContent = "⏸ Pause";
+    focusInterval = setInterval(() => {
+      if (focusSeconds > 0) { focusSeconds--; if ($("focusDigits")) $("focusDigits").textContent = fmtFocus(focusSeconds); }
+      else { clearInterval(focusInterval); focusRunning = false; toast("⏰ ফোকাস সেশন শেষ!"); }
+    }, 1000);
+  }
+};
+window.resetFocus = () => { clearInterval(focusInterval); focusRunning = false; focusSeconds = 1500; if ($("focusDigits")) $("focusDigits").textContent = "25:00"; if ($("focusBtn")) $("focusBtn").textContent = "▶ Start"; };
+window.nextQuote = () => { quoteIdx = (quoteIdx + 1) % QUOTES.length; if ($("quoteText")) $("quoteText").textContent = `"${QUOTES[quoteIdx]}"`; };
+
+window.addTask = () => {
+  const inp = $("taskInput");
+  const title = inp?.value.trim();
+  if (!title) return toast("কাজের নাম লিখো");
+  const uk = getUserKey();
+  const tasks = readLocal(`forhad_tasks_${uk}`, []);
+  tasks.push({ id: String(Date.now()), title, done: false });
+  saveLocal(`forhad_tasks_${uk}`, tasks);
+  toast("টাস্ক সেভ হয়েছে!");
+  go(currentPage);
+};
+window.toggleTask = (id) => {
+  const uk = getUserKey();
+  const tasks = readLocal(`forhad_tasks_${uk}`, []).map(t => t.id === id ? { ...t, done: !t.done } : t);
+  saveLocal(`forhad_tasks_${uk}`, tasks);
+  go(currentPage);
+};
+window.delTask = (id) => {
+  const uk = getUserKey();
+  saveLocal(`forhad_tasks_${uk}`, readLocal(`forhad_tasks_${uk}`, []).filter(t => t.id !== id));
+  toast("টাস্ক মুছে ফেলা হয়েছে");
+  go(currentPage);
+};
+
+let calcExpr = "";
+window.calcPress = (val) => {
+  const screen = $("calcScreen");
+  if (!screen) return;
+  if (val === "C") { calcExpr = ""; screen.value = "0"; return; }
+  if (val === "=") {
+    if (!calcExpr) return;
+    const clean = calcExpr.replace(/[^0-9+\-*/().\s]/g, "");
+    try {
+      const res = Function(`"use strict"; return (${clean})`)();
+      if (typeof res === "number" && Number.isFinite(res)) {
+        calcExpr = String(Number(res.toFixed(6)));
+        screen.value = calcExpr;
+      } else {
+        screen.value = "Error"; calcExpr = "";
+      }
+    } catch {
+      screen.value = "Error"; calcExpr = "";
+    }
+    return;
+  }
+  calcExpr += val;
+  screen.value = calcExpr;
+};
+
+window.exportBackup = () => {
+  const uk = getUserKey();
+  const payload = {
+    email: currentUser?.email || "",
+    ownerProfile,
+    tasks: readLocal(`forhad_tasks_${uk}`, []),
+    notes: readLocal(`forhad_notes_${uk}`, []),
+    messages: readLocal(`forhad_messages_${uk}`, []),
+    snakeBest: readLocal(`forhad_snake_best_${uk}`, 0),
+    brickBest: readLocal(`forhad_brick_best_${uk}`, 0)
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `forhad-backup-${uk}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে!");
+};
+
+window.importBackup = (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      const uk = getUserKey();
+      if (d.ownerProfile) {
+        ownerProfile = { ...DEFAULT_OWNER, ...d.ownerProfile };
+        saveLocal(`forhad_profile_${uk}`, ownerProfile);
+      }
+      if (Array.isArray(d.tasks)) saveLocal(`forhad_tasks_${uk}`, d.tasks);
+      if (Array.isArray(d.notes)) saveLocal(`forhad_notes_${uk}`, d.notes);
+      if (Array.isArray(d.messages)) saveLocal(`forhad_messages_${uk}`, d.messages);
+      if (typeof d.snakeBest === "number") saveLocal(`forhad_snake_best_${uk}`, d.snakeBest);
+      if (typeof d.brickBest === "number") saveLocal(`forhad_brick_best_${uk}`, d.brickBest);
+      renderOwnerIdentity();
+      toast("ব্যাকআপ রিস্টোর সফল হয়েছে!");
+      go("home");
+    } catch { toast("সঠিক JSON ব্যাকআপ ফাইল নয়"); }
+  };
+  r.readAsText(f);
+};
+
+function renderTasksBlock(tasks){
+  return `
+    ${tasks.map(t => `
+      <div class="task-row">
+        <div class="task-left" onclick="toggleTask('${esc(t.id)}')">
+          <input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();toggleTask('${esc(t.id)}')">
+          <span class="${t.done ? "task-done" : ""}">${esc(t.title)}</span>
+        </div>
+        <button class="del-btn" onclick="delTask('${esc(t.id)}')">✕</button>
+      </div>
+    `).join("") || '<p class="muted">আজকের কোনো টাস্ক নেই।</p>'}
+  `;
+}
+
+function renderPageView(page, data){
+  if (page === "home") {
+    const doneCount = data.tasks.filter(t => t.done).length;
+    $("pageTitle").textContent = "Dashboard";
+    $("content").innerHTML = `
+      <section class="welcome">
+        <div class="welcome-owner">
+          <div class="welcome-pic"><img src="${esc(ownerProfile.photo)}" alt=""></div>
+          <div>
+            <p>${isFirebaseConfigured ? "CLOUD MULTI-USER MODE" : "PER-ACCOUNT SAVED MODE"}</p>
+            <h2>স্বাগতম, ${esc(ownerProfile.name)}! 👋</h2>
+            <p>${esc(ownerProfile.studentClass)} • বাড়ি: ${esc(ownerProfile.homeAddress)}</p>
+          </div>
+        </div>
+        <div class="welcome-btns">
+          <button class="btn white" onclick="go('brick')">🧱 Brick Breaker</button>
+          <button class="btn glass-w" onclick="go('snake')">🐍 Snake Game</button>
+          <button class="btn glass-w" onclick="go('tasks')">✅ Tasks (${doneCount}/${data.tasks.length})</button>
+          <button class="btn glass-w" onclick="go('profile')">✏️ বায়োডাটা এডিট</button>
+        </div>
+      </section>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3>🪪 বায়োডাটা (Biodata)</h3>
+          <button class="btn secondary" onclick="go('profile')">Edit Biodata</button>
+        </div>
+        <div class="biodata-grid">
+          <div class="bio-item"><span>নাম</span><strong>${esc(ownerProfile.name)}</strong></div>
+          <div class="bio-item"><span>ক্লাস / পড়াশোনা</span><strong>${esc(ownerProfile.studentClass)}</strong></div>
+          <div class="bio-item"><span>বাড়ি / ঠিকানা</span><strong>${esc(ownerProfile.homeAddress)}</strong></div>
+          <div class="bio-item"><span>ইমেইল</span><strong>${esc(currentUser.email || "")}</strong></div>
+          <div class="bio-item bio-full"><span>পরিচিতি</span><strong>${esc(ownerProfile.bio)}</strong></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><p class="muted">Brick Best</p><h3>${data.brickBest}</h3></div>
+        <div class="stat"><p class="muted">Snake Best</p><h3>${data.highScore}</h3></div>
+        <div class="stat"><p class="muted">Tasks Done</p><h3>${doneCount}/${data.tasks.length}</h3></div>
+        <div class="stat"><p class="muted">Notes</p><h3>${data.notes.length}</h3></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>✅ আজকের টাস্ক লিস্ট</h3>
+          <div class="note-form" style="margin-top:10px">
+            <input id="taskInput" placeholder="নতুন কাজ লিখো...">
+            <button class="btn primary" onclick="addTask()">+ Add</button>
+          </div>
+          ${renderTasksBlock(data.tasks)}
+        </div>
+        <div class="card">
+          <h3>⏱️ Focus Timer & 💡 Quote</h3>
+          <div class="timer-box">
+            <div class="timer-digits" id="focusDigits">${fmtFocus(focusSeconds)}</div>
+            <div style="display:flex;justify-content:center;gap:10px;margin-bottom:14px">
+              <button class="btn primary" id="focusBtn" onclick="toggleFocus()">${focusRunning ? "⏸ Pause" : "▶ Start"}</button>
+              <button class="btn secondary" onclick="resetFocus()">↻ Reset</button>
+            </div>
+          </div>
+          <div class="quote-box">
+            <p id="quoteText">"${QUOTES[quoteIdx]}"</p>
+            <button class="btn secondary" style="margin-top:10px" onclick="nextQuote()">Next Quote →</button>
+          </div>
+        </div>
+      </div>`;
+  } else if (page === "profile") {
+    $("pageTitle").textContent = "My Biodata";
+    $("content").innerHTML = `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap">
+          <div class="avatar big-avatar"><img class="avatar-img" src="${esc(ownerProfile.photo)}" alt=""></div>
+          <div><h3>${esc(ownerProfile.name)}</h3><p class="muted">${esc(ownerProfile.studentClass)} • ${esc(ownerProfile.homeAddress)}</p></div>
+        </div>
+        <div class="field"><label>নাম</label><input id="profName" value="${esc(ownerProfile.name)}"></div>
+        <div class="field"><label>ক্লাস / পড়াশোনা</label><input id="profClass" value="${esc(ownerProfile.studentClass)}"></div>
+        <div class="field"><label>বাড়ি / ঠিকানা</label><input id="profHome" value="${esc(ownerProfile.homeAddress)}"></div>
+        <div class="field"><label>পরিচিতি (Bio)</label><textarea id="profBio" rows="3">${esc(ownerProfile.bio)}</textarea></div>
+        <div class="field"><label>ছবির Link (URL)</label><input id="profPhoto" value="${esc(ownerProfile.photo)}"></div>
+        <div class="field"><label>ডিভাইস থেকে ছবি বাছাই করো</label><input type="file" accept="image/*" onchange="uploadLocalPhoto(event)"></div>
+        <button class="btn primary full" onclick="saveProfile()">💾 বায়োডাটা সেভ করো</button>
+      </div>`;
+  } else if (page === "tasks") {
+    $("pageTitle").textContent = "Daily Tasks";
+    $("content").innerHTML = `
+      <div class="card">
+        <div class="note-form">
+          <input id="taskInput" placeholder="নতুন টাস্ক লিখো...">
+          <button class="btn primary" onclick="addTask()">+ Add</button>
+        </div>
+        ${renderTasksBlock(data.tasks)}
+      </div>`;
+  } else if (page === "tools") {
+    $("pageTitle").textContent = "Calculator & Backup";
+    $("content").innerHTML = `
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin-bottom:12px">🧮 Quick Calculator</h3>
+          <div class="calc-box">
+            <input class="calc-screen" id="calcScreen" readonly value="${esc(calcExpr || "0")}">
+            <div class="calc-keys">
+              <button onclick="calcPress('C')">C</button>
+              <button onclick="calcPress('(')">(</button>
+              <button onclick="calcPress(')')">)</button>
+              <button onclick="calcPress('/')">÷</button>
+              <button onclick="calcPress('7')">7</button>
+              <button onclick="calcPress('8')">8</button>
+              <button onclick="calcPress('9')">9</button>
+              <button onclick="calcPress('*')">×</button>
+              <button onclick="calcPress('4')">4</button>
+              <button onclick="calcPress('5')">5</button>
+              <button onclick="calcPress('6')">6</button>
+              <button onclick="calcPress('-')">-</button>
+              <button onclick="calcPress('1')">1</button>
+              <button onclick="calcPress('2')">2</button>
+              <button onclick="calcPress('3')">3</button>
+              <button onclick="calcPress('+')">+</button>
+              <button onclick="calcPress('0')" style="grid-column:span 2">0</button>
+              <button onclick="calcPress('.')">.</button>
+              <button class="primary" onclick="calcPress('=')">=</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px">💾 Data Backup & Restore</h3>
+          <p class="muted" style="margin-bottom:14px">তোমার বায়োডাটা, টাস্ক, নোট ও গেম স্কোর JSON ফাইলে সেভ বা রিস্টোর করো।</p>
+          <button class="btn primary full" onclick="exportBackup()">⬇ Download Backup (JSON)</button>
+          <div class="field" style="margin-top:14px">
+            <label>Backup ফাইল আপলোড করো</label>
+            <input type="file" accept=".json,application/json" onchange="importBackup(event)">
+          </div>
+        </div>
+      </div>`;
+  } else if (page === "brick") {
+    $("pageTitle").textContent = "Brick Breaker Game";
+    $("content").innerHTML = `
+      <div class="card" style="text-align:center">
+        <p>Score: <strong id="bScore">0</strong> | Best: <strong id="bBest">${data.brickBest}</strong> | Lives: <strong id="bLives">3</strong></p>
+        <p class="muted" style="margin-top:6px">মাউস/টাচ সরাও বা ← / → কি চাপো</p>
+        <canvas class="game-canvas" id="brickCanvas" width="380" height="420"></canvas>
+        <button class="btn primary" onclick="startBrickGame(${data.brickBest})">↻ নতুন গেম শুরু করো</button>
+      </div>`;
+    startBrickGame(data.brickBest);
+  } else if (page === "notes") {
+    $("pageTitle").textContent = "Notes";
+    $("content").innerHTML = `
+      <div class="card">
+        <div class="note-form"><input id="noteInput" placeholder="নতুন নোট লিখো..."><button class="btn primary" onclick="addNote()">+ Save</button></div>
+        ${data.notes.map(n => `<div class="note-item"><span>${esc(n.text)}</span><button class="del-btn" onclick="delNote('${esc(n.id)}')">Delete</button></div>`).join("") || '<p class="muted">কোনো নোট নেই।</p>'}
+      </div>`;
+  } else if (page === "messages") {
+    $("pageTitle").textContent = "Messages";
+    $("content").innerHTML = `
+      <div class="card">
+        <div class="field"><label>Subject</label><input id="msgSub" placeholder="বিষয়"></div>
+        <div class="field"><label>Message</label><textarea id="msgBody" rows="3" placeholder="মেসেজ লিখো..."></textarea></div>
+        <button class="btn primary" onclick="sendMsg()">Send Message</button>
+      </div>
+      <div class="card">
+        ${data.messages.map(m => `<div class="note-item"><div><strong>${esc(m.subject)}</strong><p class="muted">${esc(m.body)}</p></div></div>`).join("") || '<p class="muted">কোনো মেসেজ নেই।</p>'}
+      </div>`;
+  } else if (page === "notifications") {
+    $("pageTitle").textContent = "Notifications";
+    $("content").innerHTML = `
+      <div class="card">
+        ${data.notices.map(n => `<div class="note-item"><div><strong>🔔 ${esc(n.title)}</strong><p class="muted">${esc(n.body)}</p></div><span class="badge">ACTIVE</span></div>`).join("")}
+      </div>`;
+  } else if (page === "snake") {
+    $("pageTitle").textContent = "Snake Game";
+    $("content").innerHTML = `
+      <div class="card" style="text-align:center">
+        <p>Score: <strong id="sScore">0</strong> | High Score: <strong id="sBest">${data.highScore}</strong></p>
+        <canvas class="game-canvas" id="snakeCanvas" width="360" height="360"></canvas>
+        <button class="btn primary" onclick="startSnakeGame(${data.highScore})">Restart Game</button>
+      </div>`;
+    startSnakeGame(data.highScore);
+  } else if (page === "memory") {
+    $("pageTitle").textContent = "Memory Game";
+    $("content").innerHTML = `
+      <div class="card" style="text-align:center">
+        <p>Moves: <strong id="mMoves">0</strong> | Matched: <strong id="mMatch">0</strong>/8</p>
+        <div class="memory-grid" id="memGrid"></div>
+        <button class="btn primary" onclick="initMemory()">↻ Restart</button>
+      </div>`;
+    initMemory();
+  } else if (page === "tictactoe") {
+    $("pageTitle").textContent = "Tic-Tac-Toe";
+    $("content").innerHTML = `
+      <div class="card" style="text-align:center">
+        <p id="tttStatus"><strong>Turn: X</strong></p>
+        <div class="ttt-grid" id="tttGrid"></div>
+        <button class="btn secondary" onclick="initTTT()">↻ Reset</button>
+      </div>`;
+    initTTT();
+  } else if (page === "leaderboard") {
+    $("pageTitle").textContent = "Leaderboard";
+    $("content").innerHTML = `
+      <div class="card">
+        <h3>🏆 Top Scores (${esc(currentUser.email || "")})</h3>
+        <div class="leader-row"><div style="display:flex;align-items:center;gap:10px"><strong>#1</strong><span class="owner-mini-pic"><img src="${esc(ownerProfile.photo)}" alt=""></span><span>${esc(ownerProfile.name)} (Brick Breaker)</span></div><strong>${data.brickBest} pts</strong></div>
+        <div class="leader-row"><div style="display:flex;align-items:center;gap:10px"><strong>#2</strong><span class="owner-mini-pic"><img src="${esc(ownerProfile.photo)}" alt=""></span><span>${esc(ownerProfile.name)} (Snake)</span></div><strong>${data.highScore} pts</strong></div>
+      </div>`;
+  } else if (page === "settings") {
+    $("pageTitle").textContent = "Settings";
+    const dark = document.body.classList.contains("dark");
+    $("content").innerHTML = `
+      <div class="card">
+        <div class="setting-row"><div><strong>Night Mountain Theme</strong><p class="muted">ডার্ক/লাইট সিনিক থিম পরিবর্তন</p></div><button class="toggle" style="background:${dark?"#10b981":"#64748b"}" onclick="toggleTheme();go('settings')"></button></div>
+        <div class="setting-row"><div><strong>Ambient Sound</strong><p class="muted">ব্যাকগ্রাউন্ড সাউন্ড চালু/বন্ধ</p></div><button class="btn secondary" onclick="toggleSound()">${soundOn?"Mute":"Play"}</button></div>
+        <div class="setting-row"><div><strong>Storage Mode</strong><p class="muted">বর্তমান ডেটা সংরক্ষণ পদ্ধতি</p></div><span class="badge">${isFirebaseConfigured?"FIREBASE CLOUD":"PER-USER BROWSER"}</span></div>
+      </div>`;
+  } else if (page === "contact") {
+    $("pageTitle").textContent = "Contact";
+    $("content").innerHTML = `
+      <div class="card">
+        <p class="muted" style="margin-bottom:12px">${esc(ownerProfile.name)} (${esc(ownerProfile.homeAddress)}) এর সাথে মেসেজ পাঠাও:</p>
+        <div class="field"><label>Subject</label><input id="msgSub" placeholder="বিষয়"></div>
+        <div class="field"><label>Message</label><textarea id="msgBody" rows="4" placeholder="তোমার মেসেজ..."></textarea></div>
+        <button class="btn primary" onclick="sendMsg()">➤ Send</button>
+      </div>`;
+  } else if (page === "admin") {
+    $("pageTitle").textContent = "Admin Overview";
+    $("content").innerHTML = `
+      <div class="card">
+        <p><strong>নাম:</strong> ${esc(ownerProfile.name)}</p>
+        <p style="margin-top:8px"><strong>ক্লাস:</strong> ${esc(ownerProfile.studentClass)}</p>
+        <p style="margin-top:8px"><strong>বাড়ি:</strong> ${esc(ownerProfile.homeAddress)}</p>
+        <p style="margin-top:8px"><strong>পরিচিতি:</strong> ${esc(ownerProfile.bio)}</p>
+      </div>`;
+  }
+}
+
+window.go = (page) => {
+  currentPage = page;
+  stopAllGameLoops();
+  document.querySelectorAll(".nav button[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+  if (!currentUser) return;
+  renderPageView(page, getUserSnapshot());
+};
+
+window.uploadLocalPhoto = (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const maxSize = 200;
+      let w = img.width, h = img.height;
+      if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+      else if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      if ($("profPhoto")) $("profPhoto").value = canvas.toDataURL("image/jpeg", 0.8);
+      toast("ছবি রেডি হয়েছে—সেভ বাটন চাপো!");
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+};
+
+window.saveProfile = async () => {
+  const uk = getUserKey();
+  ownerProfile = {
+    name: $("profName").value.trim() || ownerProfile.name,
+    studentClass: $("profClass").value.trim() || ownerProfile.studentClass,
+    homeAddress: $("profHome").value.trim() || ownerProfile.homeAddress,
+    bio: $("profBio").value.trim() || ownerProfile.bio,
+    photo: $("profPhoto").value.trim() || ownerProfile.photo
+  };
+  saveLocal(`forhad_profile_${uk}`, ownerProfile);
+  if (uk === "hosenmdforhad214513_gmail_com") {
+    saveLocal("forhad_owner_profile", ownerProfile);
+  }
+  if (isFirebaseConfigured && currentUser) {
+    try {
+      await updateProfile(currentUser, { displayName: ownerProfile.name }).catch(()=>{});
+      await setDoc(doc(db, "users", currentUser.uid), ownerProfile, { merge: true });
+    } catch {}
+  }
+  renderOwnerIdentity();
+  toast("বায়োডাটা সেভ হয়েছে!");
+  go("home");
+};
+
+window.startBrickGame = (initialBest = 0) => {
+  stopAllGameLoops();
+  const canvas = $("brickCanvas"); if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const rows = 5, cols = 6, pad = 6, topOff = 36, leftOff = 14;
+  const brickW = (canvas.width - leftOff * 2 - pad * (cols - 1)) / cols;
+  const brickH = 20;
+  const colors = ["#3b82f6","#10b981","#06b6d4","#8b5cf6","#f59e0b"];
+
+  let bricks = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      bricks.push({ x: leftOff + c * (brickW + pad), y: topOff + r * (brickH + pad), alive: true, color: colors[r % colors.length] });
+    }
+  }
+
+  const paddle = { w: 82, h: 12, x: (canvas.width - 82) / 2, y: canvas.height - 26, speed: 6 };
+  const ball = { x: canvas.width / 2, y: canvas.height - 45, r: 8, dx: 3.1, dy: -3.3 };
+  let score = 0, lives = 3, best = Number($("bBest")?.textContent || initialBest || 0);
+  let leftPressed = false, rightPressed = false;
+
+  const onKeyDown = (e) => { if (e.key === "ArrowLeft") leftPressed = true; if (e.key === "ArrowRight") rightPressed = true; };
+  const onKeyUp = (e) => { if (e.key === "ArrowLeft") leftPressed = false; if (e.key === "ArrowRight") rightPressed = false; };
+  const onPointerMove = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const relX = ((clientX - rect.left) / rect.width) * canvas.width;
+    paddle.x = Math.max(0, Math.min(canvas.width - paddle.w, relX - paddle.w / 2));
+  };
+
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("keyup", onKeyUp);
+  canvas.addEventListener("mousemove", onPointerMove);
+  canvas.addEventListener("touchmove", onPointerMove, { passive: true });
+
+  activeGameCleanup = () => {
+    window.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("keyup", onKeyUp);
+    canvas.removeEventListener("mousemove", onPointerMove);
+    canvas.removeEventListener("touchmove", onPointerMove);
+  };
+
+  function finishGame(msg){
+    stopAllGameLoops();
+    toast(msg);
+    if (score > best) {
+      best = score;
+      if ($("bBest")) $("bBest").textContent = best;
+      saveLocal(`forhad_brick_best_${getUserKey()}`, best);
+      toast("🏆 Brick Breaker নতুন Best Score সেভ হয়েছে!");
+    }
+  }
+
+  function loop(){
+    if (!$("brickCanvas")) { stopAllGameLoops(); return; }
+    if (leftPressed) paddle.x = Math.max(0, paddle.x - paddle.speed);
+    if (rightPressed) paddle.x = Math.min(canvas.width - paddle.w, paddle.x + paddle.speed);
+
+    ball.x += ball.dx;
+    ball.y += ball.dy;
+
+    if (ball.x - ball.r < 0 || ball.x + ball.r > canvas.width) ball.dx *= -1;
+    if (ball.y - ball.r < 0) ball.dy *= -1;
+
+    if (ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h && ball.x >= paddle.x && ball.x <= paddle.x + paddle.w) {
+      ball.dy = -Math.abs(ball.dy);
+      const hitPos = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+      ball.dx = hitPos * 4.2;
+    }
+
+    let aliveCount = 0;
+    for (const b of bricks) {
+      if (!b.alive) continue;
+      aliveCount++;
+      if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + brickW && ball.y + ball.r > b.y && ball.y - ball.r < b.y + brickH) {
+        b.alive = false;
+        aliveCount--;
+        ball.dy *= -1;
+        score += 10;
+        if ($("bScore")) $("bScore").textContent = score;
+      }
+    }
+
+    if (aliveCount === 0) {
+      finishGame(`🎉 সব ইট ভেঙে জিতেছ! Score: ${score}`);
+      return;
+    }
+
+    if (ball.y + ball.r > canvas.height) {
+      lives--;
+      if ($("bLives")) $("bLives").textContent = Math.max(0, lives);
+      if (lives <= 0) {
+        finishGame(`Game Over! Score: ${score}`);
+        return;
+      }
+      ball.x = canvas.width / 2; ball.y = canvas.height - 45; ball.dx = 3.1; ball.dy = -3.3;
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const b of bricks) {
+      if (!b.alive) continue;
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.roundRect(b.x, b.y, brickW, brickH, 5);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 6);
+    ctx.fill();
+
+    ctx.fillStyle = "#34d399";
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    brickAnim = requestAnimationFrame(loop);
+  }
+  brickAnim = requestAnimationFrame(loop);
+};
+
+window.addNote = () => {
+  const text = $("noteInput").value.trim(); if (!text) return toast("নোট লিখো");
+  const uk = getUserKey();
+  const notes = readLocal(`forhad_notes_${uk}`, []);
+  notes.push({ id: String(Date.now()), text });
+  saveLocal(`forhad_notes_${uk}`, notes);
+  toast("নোট সেভ হয়েছে!"); go("notes");
+};
+
+window.delNote = (id) => {
+  const uk = getUserKey();
+  saveLocal(`forhad_notes_${uk}`, readLocal(`forhad_notes_${uk}`, []).filter(n => n.id !== id));
+  toast("নোট ডিলিট হয়েছে"); go("notes");
+};
+
+window.sendMsg = () => {
+  const subject = $("msgSub").value.trim(), body = $("msgBody").value.trim();
+  if (!subject || !body) return toast("সব ঘর পূরণ করো");
+  const uk = getUserKey();
+  const msgs = readLocal(`forhad_messages_${uk}`, []);
+  msgs.push({ id: String(Date.now()), subject, body });
+  saveLocal(`forhad_messages_${uk}`, msgs);
+  toast("মেসেজ সেভ হয়েছে!"); go("messages");
+};
+
+window.startSnakeGame = (initialBest = 0) => {
+  stopAllGameLoops();
+  const canvas = $("snakeCanvas"); if (!canvas) return;
+  const ctx = canvas.getContext("2d"), grid = 20, tile = canvas.width / grid;
+  let snake = [{ x: 5, y: 10 }], food = { x: 12, y: 10 }, dir = "RIGHT", score = 0;
+  let best = Number($("sBest")?.textContent || initialBest || 0);
+
+  const onSnakeKey = (e) => {
+    if (e.key === "ArrowUp" && dir !== "DOWN") dir = "UP";
+    if (e.key === "ArrowDown" && dir !== "UP") dir = "DOWN";
+    if (e.key === "ArrowLeft" && dir !== "RIGHT") dir = "LEFT";
+    if (e.key === "ArrowRight" && dir !== "LEFT") dir = "RIGHT";
+  };
+  window.addEventListener("keydown", onSnakeKey);
+  activeGameCleanup = () => window.removeEventListener("keydown", onSnakeKey);
+
+  snakeTimer = setInterval(() => {
+    if (!$("snakeCanvas")) { stopAllGameLoops(); return; }
+    const head = { ...snake[0] };
+    if (dir === "UP") head.y--; if (dir === "DOWN") head.y++; if (dir === "LEFT") head.x--; if (dir === "RIGHT") head.x++;
+    if (head.x < 0 || head.x >= grid || head.y < 0 || head.y >= grid || snake.some(s => s.x === head.x && s.y === head.y)) {
+      stopAllGameLoops(); toast(`Game Over! Score: ${score}`);
+      if (score > best) {
+        best = score; if ($("sBest")) $("sBest").textContent = best;
+        saveLocal(`forhad_snake_best_${getUserKey()}`, best);
+        toast("🏆 নতুন High Score সেভ হয়েছে!");
+      }
+      return;
+    }
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) { score += 10; if ($("sScore")) $("sScore").textContent = score; food = { x: Math.floor(Math.random()*grid), y: Math.floor(Math.random()*grid) }; }
+    else snake.pop();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#f43f5e"; ctx.fillRect(food.x*tile,food.y*tile,tile-2,tile-2);
+    ctx.fillStyle="#10b981"; snake.forEach(p=>ctx.fillRect(p.x*tile,p.y*tile,tile-2,tile-2));
+  }, 130);
+};
+
+const MEM_ICONS = ["🏔️","🌲","🚀","💎","⚡","🌙","🔥","🎯"];
+let mDeck=[], mFlip=[], mMatch=0, mMoves=0, mLock=false;
+window.initMemory = () => {
+  mDeck=[...MEM_ICONS,...MEM_ICONS].sort(()=>Math.random()-0.5); mFlip=[]; mMatch=0; mMoves=0; mLock=false;
+  if ($("mMoves")) $("mMoves").textContent="0"; if ($("mMatch")) $("mMatch").textContent="0";
+  if ($("memGrid")) $("memGrid").innerHTML = mDeck.map((ic,i)=>`<div class="m-card closed" onclick="flipMem(${i},this)">${ic}</div>`).join("");
+};
+window.flipMem = (i, el) => {
+  if (mLock || !el.classList.contains("closed") || mFlip.some(x=>x.i===i)) return;
+  el.classList.remove("closed"); mFlip.push({i,el});
+  if (mFlip.length===2){
+    mMoves++; if ($("mMoves")) $("mMoves").textContent=mMoves;
+    const [a,b]=mFlip;
+    if (mDeck[a.i]===mDeck[b.i]){
+      a.el.classList.add("matched"); b.el.classList.add("matched"); mMatch++; if ($("mMatch")) $("mMatch").textContent=mMatch; mFlip=[];
+      if (mMatch===8) toast(`🎉 ${mMoves} চালে জিতেছ!`);
+    } else {
+      mLock=true; setTimeout(()=>{ a.el.classList.add("closed"); b.el.classList.add("closed"); mFlip=[]; mLock=false; },650);
+    }
+  }
+};
+
+let tBoard=[], tTurn="X", tOver=false;
+window.initTTT = () => { tBoard=Array(9).fill(""); tTurn="X"; tOver=false; if ($("tttStatus")) $("tttStatus").innerHTML="<strong>Turn: X</strong>"; renderTTT(); };
+function renderTTT(){
+  if ($("tttGrid")) $("tttGrid").innerHTML = tBoard.map((v,i)=>`<button class="ttt-cell" onclick="clickTTT(${i})">${v}</button>`).join("");
+}
+window.clickTTT = (i) => {
+  if (tOver || tBoard[i]) return;
+  tBoard[i]=tTurn; renderTTT();
+  const w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].find(([a,b,c])=>tBoard[a]&&tBoard[a]===tBoard[b]&&tBoard[a]===tBoard[c]);
+  if (w){ tOver=true; $("tttStatus").innerHTML=`<strong>🎉 Winner: ${tTurn}</strong>`; return toast(`${tTurn} জিতে গেছে!`); }
+  if (tBoard.every(x=>x)){ tOver=true; $("tttStatus").innerHTML="<strong>🤝 Draw</strong>"; return; }
+  tTurn = tTurn==="X"?"O":"X"; $("tttStatus").innerHTML=`<strong>Turn: ${tTurn}</strong>`;
+};
+</script>
+</body>
+</html>
